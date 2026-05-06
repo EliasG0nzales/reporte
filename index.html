@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Propuesta de Capacitación en Ciberseguridad - TailorLab SAC</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; color:#1e293b; background:#fff; font-size:11pt; line-height:1.7; }
+
+  /* PORTADA */
+  .cover { page-break-after:always; min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; background:linear-gradient(160deg,#0a1628 0%,#0f2044 60%,#1a3a6b 100%); color:#fff; text-align:center; padding:60px 40px; }
+  .cover-logo { width:80px; height:80px; background:linear-gradient(135deg,#1e6fd9,#00c6ff); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:900; margin:0 auto 30px; }
+  .cover h1 { font-size:28pt; font-weight:700; line-height:1.2; margin-bottom:16px; }
+  .cover h2 { font-size:16pt; font-weight:400; color:#93c5fd; margin-bottom:40px; }
+  .cover-divider { width:80px; height:3px; background:linear-gradient(90deg,#1e6fd9,#00c6ff); margin:0 auto 40px; border-radius:2px; }
+  .cover-info { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:12px; padding:24px 40px; margin-top:20px; }
+  .cover-info p { font-size:11pt; color:#cbd5e1; margin:4px 0; }
+  .cover-info strong { color:#fff; }
+
+  /* PAGINAS */
+  .page { padding:50px 60px; max-width:900px; margin:0 auto; }
+  .page-break { page-break-before:always; }
+
+  /* ENCABEZADO DE SECCION */
+  .section-header { display:flex; align-items:center; gap:14px; margin-bottom:24px; padding-bottom:12px; border-bottom:2px solid #e2e8f0; }
+  .section-num { width:40px; height:40px; background:linear-gradient(135deg,#1e6fd9,#00c6ff); border-radius:10px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:14pt; flex-shrink:0; }
+  .section-title { font-size:16pt; font-weight:700; color:#0f172a; }
+  .section-sub { font-size:10pt; color:#64748b; margin-top:2px; }
+
+  /* SUBSECCION */
+  h3 { font-size:12pt; font-weight:700; color:#1e40af; margin:22px 0 10px; display:flex; align-items:center; gap:8px; }
+  h3::before { content:''; display:inline-block; width:4px; height:16px; background:linear-gradient(180deg,#1e6fd9,#00c6ff); border-radius:2px; }
+  h4 { font-size:11pt; font-weight:600; color:#334155; margin:16px 0 8px; }
+  p { margin-bottom:12px; color:#334155; }
+
+  /* CAJAS */
+  .box { border-radius:10px; padding:18px 22px; margin:16px 0; }
+  .box-blue { background:#eff6ff; border-left:4px solid #1e6fd9; }
+  .box-red { background:#fef2f2; border-left:4px solid #ef4444; }
+  .box-green { background:#f0fdf4; border-left:4px solid #22c55e; }
+  .box-yellow { background:#fefce8; border-left:4px solid #eab308; }
+  .box-purple { background:#faf5ff; border-left:4px solid #a855f7; }
+  .box-title { font-weight:700; font-size:10.5pt; margin-bottom:6px; }
+  .box-blue .box-title { color:#1e40af; }
+  .box-red .box-title { color:#b91c1c; }
+  .box-green .box-title { color:#15803d; }
+  .box-yellow .box-title { color:#92400e; }
+  .box-purple .box-title { color:#7e22ce; }
+
+  /* TABLA */
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-size:10pt; }
+  th { background:#1e3a5f; color:#fff; padding:10px 14px; text-align:left; font-weight:600; }
+  td { padding:9px 14px; border-bottom:1px solid #e2e8f0; color:#334155; }
+  tr:nth-child(even) td { background:#f8fafc; }
+  tr:hover td { background:#eff6ff; }
+
+  /* LISTA */
+  ul, ol { padding-left:22px; margin:10px 0 14px; }
+  li { margin-bottom:6px; color:#334155; }
+  li strong { color:#1e293b; }
+
+  /* BADGE */
+  .badge { display:inline-block; padding:2px 10px; border-radius:20px; font-size:9pt; font-weight:700; margin:2px; }
+  .badge-red { background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; }
+  .badge-orange { background:#fff7ed; color:#c2410c; border:1px solid #fed7aa; }
+  .badge-yellow { background:#fefce8; color:#92400e; border:1px solid #fde68a; }
+  .badge-green { background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; }
+  .badge-blue { background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; }
+
+  /* DIAGRAMA */
+  .diagram { background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:24px; margin:20px 0; }
+  .diagram-title { font-weight:700; font-size:11pt; color:#1e293b; margin-bottom:16px; text-align:center; }
+  .flow { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; }
+  .flow-box { background:#1e3a5f; color:#fff; padding:10px 16px; border-radius:8px; font-size:9.5pt; font-weight:600; text-align:center; min-width:100px; }
+  .flow-box.red { background:#b91c1c; }
+  .flow-box.green { background:#15803d; }
+  .flow-box.blue { background:#1e6fd9; }
+  .flow-box.purple { background:#7e22ce; }
+  .flow-box.orange { background:#c2410c; }
+  .flow-arrow { font-size:18pt; color:#94a3b8; }
+
+  /* ESTADISTICAS */
+  .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:16px 0; }
+  .stat-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:16px; text-align:center; }
+  .stat-num { font-size:28pt; font-weight:700; color:#1e6fd9; line-height:1; }
+  .stat-lbl { font-size:9.5pt; color:#64748b; margin-top:4px; }
+
+  /* MODULOS */
+  .modulo { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:16px 20px; margin:12px 0; display:flex; gap:16px; align-items:flex-start; }
+  .mod-num { width:36px; height:36px; background:linear-gradient(135deg,#1e3a5f,#1e6fd9); color:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13pt; flex-shrink:0; }
+  .mod-title { font-weight:700; font-size:11pt; color:#1e293b; margin-bottom:4px; }
+  .mod-desc { font-size:10pt; color:#64748b; }
+  .mod-dur { font-size:9pt; color:#1e6fd9; font-weight:600; margin-top:4px; }
+
+  /* FOOTER */
+  .footer { text-align:center; padding:20px; color:#94a3b8; font-size:9pt; border-top:1px solid #e2e8f0; margin-top:40px; }
+
+  /* PRINT */
+  @media print {
+    .page-break { page-break-before:always; }
+    .cover { page-break-after:always; }
+    body { font-size:10pt; }
+    .page { padding:30px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- PORTADA                                                    -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">TL</div>
+  <h1>Propuesta de Capacitación<br>en Ciberseguridad</h1>
+  <h2>TailorLab SAC — Caso Práctico</h2>
+  <div class="cover-divider"></div>
+  <div class="cover-info">
+    <p><strong>Curso:</strong> Cybersecurity Essentials (Cisco)</p>
+    <p><strong>Institución:</strong> SENATI — Tecnologías de la Información</p>
+    <p><strong>Empresa:</strong> TailorLab SAC — Sector Textil, Lima — Perú</p>
+    <p><strong>Tema:</strong> Amenazas, Vulnerabilidades y Ataques a la Ciberseguridad</p>
+    <p><strong>Fecha:</strong> Abril 2026</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- INDICE                                                     -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-num">📋</div>
+    <div>
+      <div class="section-title">Tabla de Contenidos</div>
+    </div>
+  </div>
+  <table>
+    <tr><td><strong>1.</strong> Introducción y Objetivos de la Capacitación</td><td style="text-align:right;color:#1e6fd9">Pág. 3</td></tr>
+    <tr><td><strong>2.</strong> ¿Qué es Ciberseguridad y cómo ayuda a las empresas?</td><td style="text-align:right;color:#1e6fd9">Pág. 4</td></tr>
+    <tr><td><strong>3.</strong> Identificación de Amenazas y Vulnerabilidades</td><td style="text-align:right;color:#1e6fd9">Pág. 5</td></tr>
+    <tr><td><strong>4.</strong> Estadísticas Reales de Ataques en Perú</td><td style="text-align:right;color:#1e6fd9">Pág. 6</td></tr>
+    <tr><td><strong>5.</strong> Mejores Prácticas de Seguridad</td><td style="text-align:right;color:#1e6fd9">Pág. 7</td></tr>
+    <tr><td><strong>6.</strong> Estándares de Ciberseguridad Recomendados</td><td style="text-align:right;color:#1e6fd9">Pág. 8</td></tr>
+    <tr><td><strong>7.</strong> Recomendaciones ISO 27001 para TailorLab SAC</td><td style="text-align:right;color:#1e6fd9">Pág. 9</td></tr>
+    <tr><td><strong>8.</strong> Simulación de Ataques — Ejercicios Prácticos</td><td style="text-align:right;color:#1e6fd9">Pág. 10</td></tr>
+    <tr><td><strong>9.</strong> Plan de Respuesta a Incidentes</td><td style="text-align:right;color:#1e6fd9">Pág. 11</td></tr>
+    <tr><td><strong>10.</strong> Plan de Capacitación — 6 Módulos</td><td style="text-align:right;color:#1e6fd9">Pág. 12</td></tr>
+    <tr><td><strong>11.</strong> Preguntas Guía — Respuestas Fundamentadas</td><td style="text-align:right;color:#1e6fd9">Pág. 13</td></tr>
+    <tr><td><strong>12.</strong> Diagramas y Esquemas</td><td style="text-align:right;color:#1e6fd9">Pág. 14</td></tr>
+    <tr><td><strong>13.</strong> Conclusiones y Referencias</td><td style="text-align:right;color:#1e6fd9">Pág. 15</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCION 1: INTRODUCCION Y OBJETIVOS                        -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div>
+      <div class="section-title">Introducción y Objetivos de la Capacitación</div>
+      <div class="section-sub">Caso Práctico — TailorLab SAC</div>
+    </div>
+  </div>
+
+  <div class="box box-blue">
+    <div class="box-title">Contexto Empresarial</div>
+    <p>TailorLab SAC es una empresa peruana con más de 15 años en el mercado, dedicada a la confección y comercialización de prendas de vestir. Cuenta con aproximadamente <strong>150 empleados</strong> y opera con sistemas informáticos críticos: un sistema de gestión de inventarios y una plataforma de comercio electrónico. En el último año ha sido víctima de <strong>5 intentos de phishing</strong> y <strong>2 incidentes de malware</strong>, con un costo estimado de entre <strong>$5,000 y $10,000 por incidente</strong>.</p>
+  </div>
+
+  <h3>Objetivo General</h3>
+  <p>Desarrollar e implementar un programa integral de capacitación en ciberseguridad para los 150 empleados de TailorLab SAC, que les permita identificar, prevenir y responder ante amenazas cibernéticas, reduciendo los incidentes de seguridad a cero en un plazo de 6 meses.</p>
+
+  <h3>Objetivos Específicos</h3>
+  <ol>
+    <li>Que el <strong>100% de los empleados</strong> comprenda los conceptos básicos de ciberseguridad y la triada CIA (Confidencialidad, Integridad, Disponibilidad).</li>
+    <li>Que los empleados sean capaces de <strong>identificar correos de phishing</strong> y otros intentos de ingeniería social con una tasa de detección superior al 90%.</li>
+    <li>Implementar <strong>políticas de seguridad formales</strong>: contraseñas seguras, uso de MFA, política BYOD y ciclo de actualizaciones.</li>
+    <li>Establecer un <strong>Plan de Respuesta a Incidentes (IRP)</strong> con roles definidos y protocolos de actuación claros.</li>
+    <li>Iniciar el proceso de <strong>alineación con ISO 27001</strong> para elevar el cumplimiento del 32% actual a un mínimo del 70% en 12 meses.</li>
+  </ol>
+
+  <h3>Problemas Identificados en TailorLab SAC</h3>
+  <table>
+    <tr><th>#</th><th>Problema</th><th>Nivel de Riesgo</th><th>Impacto</th></tr>
+    <tr><td>1</td><td>Falta de conciencia sobre ciberseguridad</td><td><span class="badge badge-red">CRÍTICO</span></td><td>150 empleados vulnerables</td></tr>
+    <tr><td>2</td><td>Uso de dispositivos personales (BYOD) sin control</td><td><span class="badge badge-red">ALTO</span></td><td>Infecciones por malware</td></tr>
+    <tr><td>3</td><td>Actualización inadecuada de software</td><td><span class="badge badge-orange">ALTO</span></td><td>Vulnerabilidades explotables</td></tr>
+    <tr><td>4</td><td>Falta de Plan de Respuesta a Incidentes</td><td><span class="badge badge-orange">ALTO</span></td><td>Tiempos de recuperación elevados</td></tr>
+    <tr><td>5</td><td>Acceso a información sensible sin controles</td><td><span class="badge badge-red">CRÍTICO</span></td><td>Fuga de datos de clientes</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCION 2: QUE ES CIBERSEGURIDAD                          -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div>
+      <div class="section-title">¿Qué es Ciberseguridad y cómo ayuda a las empresas?</div>
+      <div class="section-sub">Módulo 1 — Introducción a la Ciberseguridad</div>
+    </div>
+  </div>
+
+  <h3>Definición de Ciberseguridad</h3>
+  <p>La <strong>ciberseguridad</strong> es el conjunto de prácticas, tecnologías y procesos diseñados para proteger sistemas informáticos, redes, programas y datos de ataques digitales, daños o accesos no autorizados. Según el <em>National Institute of Standards and Technology (NIST)</em>, la ciberseguridad comprende la protección de la información y los sistemas de información frente a amenazas que puedan comprometer su confidencialidad, integridad y disponibilidad.</p>
+
+  <div class="box box-blue">
+    <div class="box-title">La Triada CIA — Pilares de la Ciberseguridad</div>
+    <ul>
+      <li><strong>Confidencialidad:</strong> Solo las personas autorizadas pueden acceder a la información. En TailorLab SAC, esto implica proteger los datos de clientes, proveedores y diseños de prendas.</li>
+      <li><strong>Integridad:</strong> La información no puede ser modificada sin autorización. Los registros de inventario y pedidos deben mantenerse íntegros.</li>
+      <li><strong>Disponibilidad:</strong> Los sistemas deben estar operativos cuando se necesiten. El malware de Feb 2025 dejó el e-commerce caído 6 horas, violando este principio.</li>
+    </ul>
+  </div>
+
+  <h3>¿Cómo ayuda la Ciberseguridad a las empresas hoy en día?</h3>
+  <ul>
+    <li><strong>Protección de activos digitales:</strong> Salvaguarda la información crítica del negocio, incluyendo datos de clientes, propiedad intelectual y registros financieros.</li>
+    <li><strong>Continuidad operacional:</strong> Previene interrupciones del servicio que generan pérdidas económicas directas. Un e-commerce caído 6 horas puede significar miles de dólares en ventas perdidas.</li>
+    <li><strong>Cumplimiento regulatorio:</strong> En Perú, la Ley N° 29733 (Protección de Datos Personales) obliga a las empresas a proteger la información de sus clientes bajo pena de multas.</li>
+    <li><strong>Confianza del cliente:</strong> Las empresas con buenas prácticas de seguridad generan mayor confianza, especialmente con clientes internacionales que exigen estándares como ISO 27001.</li>
+    <li><strong>Reducción de costos:</strong> Invertir en prevención es significativamente más barato que recuperarse de un ataque. El costo promedio de un incidente en TailorLab SAC es de $7,500; un programa de capacitación cuesta una fracción de eso.</li>
+  </ul>
+
+  <div class="stats-grid">
+    <div class="stat-box">
+      <div class="stat-num">$4.45M</div>
+      <div class="stat-lbl">Costo promedio global de una brecha de datos en 2023 (IBM)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">82%</div>
+      <div class="stat-lbl">De las brechas involucran el factor humano (Verizon DBIR 2023)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">300%</div>
+      <div class="stat-lbl">Aumento de ciberataques en Latinoamérica post-pandemia (Kaspersky)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCION 3: AMENAZAS Y VULNERABILIDADES                    -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div>
+      <div class="section-title">Identificación de Amenazas y Vulnerabilidades</div>
+      <div class="section-sub">Módulo 2 — Tipos de amenazas y cómo identificarlas</div>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>Amenaza</th><th>Descripción</th><th>Señales de Alerta</th><th>Riesgo en TailorLab</th></tr>
+    <tr>
+      <td><strong>Phishing</strong></td>
+      <td>Correos fraudulentos que suplantan identidades para robar credenciales o instalar malware.</td>
+      <td>Remitente desconocido, urgencia, enlaces sospechosos, errores ortográficos.</td>
+      <td><span class="badge badge-red">5 intentos / año</span></td>
+    </tr>
+    <tr>
+      <td><strong>Malware</strong></td>
+      <td>Software malicioso que daña, roba o toma control de sistemas. Incluye virus, troyanos y spyware.</td>
+      <td>Lentitud del sistema, archivos modificados, actividad de red inusual.</td>
+      <td><span class="badge badge-red">2 incidentes confirmados</span></td>
+    </tr>
+    <tr>
+      <td><strong>Ransomware</strong></td>
+      <td>Cifra los archivos de la víctima y exige un rescate para recuperarlos.</td>
+      <td>Archivos con extensiones extrañas, mensajes de rescate en pantalla.</td>
+      <td><span class="badge badge-orange">1 intento — Nov 2024</span></td>
+    </tr>
+    <tr>
+      <td><strong>Ingeniería Social</strong></td>
+      <td>Manipulación psicológica para obtener información confidencial o acceso a sistemas.</td>
+      <td>Solicitudes inusuales de información, llamadas de "soporte técnico" no solicitadas.</td>
+      <td><span class="badge badge-orange">Riesgo ALTO</span></td>
+    </tr>
+    <tr>
+      <td><strong>BYOD sin control</strong></td>
+      <td>Dispositivos personales infectados que se conectan a la red corporativa.</td>
+      <td>Dispositivos no registrados en la red, accesos desde IPs desconocidas.</td>
+      <td><span class="badge badge-orange">Sin política establecida</span></td>
+    </tr>
+    <tr>
+      <td><strong>Vulnerabilidades de SW</strong></td>
+      <td>Fallos en software desactualizado que los atacantes explotan para acceder a sistemas.</td>
+      <td>Alertas de actualizaciones pendientes, exploits publicados para versiones en uso.</td>
+      <td><span class="badge badge-yellow">Sin ciclo de parches</span></td>
+    </tr>
+  </table>
+
+  <h3>Estadísticas Reales de Ataques en Perú</h3>
+  <div class="box box-red">
+    <div class="box-title">🇵🇪 Panorama de Ciberseguridad en Perú — Datos 2023-2024</div>
+    <ul>
+      <li>Perú registró más de <strong>5,000 millones de intentos de ciberataques</strong> en 2023, según Fortinet Threat Intelligence.</li>
+      <li>El <strong>sector empresarial peruano</strong> fue el más afectado, con el 67% de los ataques dirigidos a PYMEs.</li>
+      <li>El <strong>phishing representó el 41%</strong> de todos los incidentes reportados al CERT-PE (Equipo de Respuesta a Emergencias Informáticas del Perú).</li>
+      <li>Las pérdidas económicas por ciberataques en Perú superaron los <strong>$200 millones USD</strong> en 2023.</li>
+      <li>Solo el <strong>23% de las empresas peruanas</strong> cuenta con un plan formal de respuesta a incidentes (ESET Security Report 2024).</li>
+      <li>El sector <strong>textil y manufactura</strong> registró un incremento del 45% en ataques de ransomware en 2024 (Kaspersky LAB).</li>
+      <li>El <strong>tiempo promedio de detección</strong> de un ataque en empresas peruanas es de 197 días (IBM X-Force).</li>
+    </ul>
+  </div>
+
+  <h3>Vulnerabilidades Específicas de TailorLab SAC</h3>
+  <div class="box box-yellow">
+    <div class="box-title">⚠️ Análisis de Vulnerabilidades Internas</div>
+    <ul>
+      <li><strong>Factor humano:</strong> 150 empleados sin capacitación = 150 vectores de ataque potenciales.</li>
+      <li><strong>Red sin segmentación:</strong> Un dispositivo personal infectado puede comprometer toda la red corporativa.</li>
+      <li><strong>Software desactualizado:</strong> El sistema de inventarios y la plataforma e-commerce pueden tener vulnerabilidades conocidas sin parchear.</li>
+      <li><strong>Sin MFA:</strong> Las credenciales comprometidas por phishing dan acceso directo a todos los sistemas.</li>
+      <li><strong>Sin backup verificado:</strong> El ransomware de Nov 2024 fue contenido gracias a un backup, pero no existe un proceso formal de verificación.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCION 4: MEJORES PRACTICAS                              -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div>
+      <div class="section-title">Mejores Prácticas de Seguridad</div>
+      <div class="section-sub">Módulo 3 — Contraseñas, BYOD, actualizaciones y más</div>
+    </div>
+  </div>
+
+  <h3>1. Gestión de Contraseñas Seguras</h3>
+  <div class="box box-blue">
+    <div class="box-title">Política de Contraseñas para TailorLab SAC</div>
+    <ul>
+      <li>Mínimo <strong>12 caracteres</strong> combinando mayúsculas, minúsculas, números y símbolos.</li>
+      <li><strong>Cambio obligatorio</strong> cada 90 días para cuentas con acceso a sistemas críticos.</li>
+      <li>Prohibición de usar <strong>contraseñas anteriores</strong> (historial de 10 contraseñas).</li>
+      <li>Uso de un <strong>gestor de contraseñas corporativo</strong> (ej: Bitwarden, 1Password Business).</li>
+      <li>Implementación de <strong>MFA (Autenticación Multifactor)</strong> en todos los sistemas críticos.</li>
+    </ul>
+  </div>
+
+  <h3>2. Política BYOD (Bring Your Own Device)</h3>
+  <ul>
+    <li><strong>Registro obligatorio</strong> de todos los dispositivos que acceden a la red corporativa.</li>
+    <li><strong>Segmentación de red con VLAN:</strong> Red corporativa separada de red para dispositivos personales.</li>
+    <li>Instalación de <strong>agente MDM (Mobile Device Management)</strong> en dispositivos autorizados.</li>
+    <li>Prohibición de acceso a sistemas críticos (inventario, e-commerce) desde dispositivos no gestionados.</li>
+    <li>Política de <strong>borrado remoto</strong> en caso de pérdida o robo del dispositivo.</li>
+  </ul>
+
+  <h3>3. Gestión de Actualizaciones de Software</h3>
+  <table>
+    <tr><th>Tipo de Sistema</th><th>Frecuencia de Actualización</th><th>Responsable</th><th>Prioridad</th></tr>
+    <tr><td>Sistema Operativo (Windows/Linux)</td><td>Mensual (Patch Tuesday)</td><td>Gerente IT</td><td><span class="badge badge-red">CRÍTICA</span></td></tr>
+    <tr><td>Antivirus / EDR</td><td>Diaria (automática)</td><td>Sistema automático</td><td><span class="badge badge-red">CRÍTICA</span></td></tr>
+    <tr><td>Sistema de Inventarios</td><td>Trimestral o según proveedor</td><td>Gerente IT</td><td><span class="badge badge-orange">ALTA</span></td></tr>
+    <tr><td>Plataforma E-commerce</td><td>Mensual + parches de seguridad</td><td>Gerente IT</td><td><span class="badge badge-orange">ALTA</span></td></tr>
+    <tr><td>Navegadores web</td><td>Automática</td><td>Sistema automático</td><td><span class="badge badge-yellow">MEDIA</span></td></tr>
+  </table>
+
+  <h3>4. Otras Prácticas Esenciales</h3>
+  <ul>
+    <li><strong>Backup 3-2-1:</strong> 3 copias de datos, en 2 medios diferentes, con 1 copia offsite (nube cifrada). Pruebas de restauración mensuales.</li>
+    <li><strong>Principio de mínimo privilegio:</strong> Cada empleado solo accede a los sistemas que necesita para su trabajo.</li>
+    <li><strong>Cifrado de datos:</strong> Cifrar discos duros de laptops corporativas y datos sensibles en tránsito (HTTPS/TLS).</li>
+    <li><strong>Bloqueo automático de sesión:</strong> Pantallas bloqueadas tras 5 minutos de inactividad.</li>
+    <li><strong>Concienciación continua:</strong> Recordatorios mensuales sobre buenas prácticas vía correo interno.</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCION 5: ESTANDARES                                     -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div>
+      <div class="section-title">Estándares de Ciberseguridad Recomendados</div>
+      <div class="section-sub">Marcos de referencia para TailorLab SAC</div>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>Estándar / Marco</th><th>Descripción</th><th>Aplicación en TailorLab</th><th>Prioridad</th></tr>
+    <tr>
+      <td><strong>ISO/IEC 27001:2022</strong></td>
+      <td>Sistema de Gestión de Seguridad de la Información (SGSI). Estándar internacional más reconocido.</td>
+      <td>Certificación formal para ganar confianza de clientes internacionales.</td>
+      <td><span class="badge badge-red">ALTA</span></td>
+    </tr>
+    <tr>
+      <td><strong>NIST CSF 2.0</strong></td>
+      <td>Marco de Ciberseguridad del NIST: Identificar, Proteger, Detectar, Responder, Recuperar.</td>
+      <td>Base para el Plan de Respuesta a Incidentes y gestión de riesgos.</td>
+      <td><span class="badge badge-red">ALTA</span></td>
+    </tr>
+    <tr>
+      <td><strong>CIS Controls v8</strong></td>
+      <td>18 controles prioritarios de seguridad, ordenados por impacto. Ideal para PYMEs.</td>
+      <td>Implementación inmediata de los primeros 6 controles básicos.</td>
+      <td><span class="badge badge-orange">MEDIA-ALTA</span></td>
+    </tr>
+    <tr>
+      <td><strong>Ley N° 29733 (Perú)</strong></td>
+      <td>Ley de Protección de Datos Personales del Perú. Obligatoria para empresas que manejan datos de clientes.</td>
+      <td>TailorLab maneja datos de clientes nacionales e internacionales.</td>
+      <td><span class="badge badge-red">OBLIGATORIA</span></td>
+    </tr>
+    <tr>
+      <td><strong>PCI DSS</strong></td>
+      <td>Estándar de seguridad para datos de tarjetas de pago.</td>
+      <td>Aplicable a la plataforma de e-commerce que procesa pagos.</td>
+      <td><span class="badge badge-orange">MEDIA</span></td>
+    </tr>
+  </table>
+
+  <h3>Recomendaciones para Implementar ISO 27001 en TailorLab SAC</h3>
+
+  <div class="box box-green">
+    <div class="box-title">✅ Fase 1 — Gap Analysis (Q3 2026) — 3 meses</div>
+    <ul>
+      <li>Contratar un consultor certificado ISO 27001 para realizar el diagnóstico inicial.</li>
+      <li>Identificar los activos de información críticos: base de datos de clientes, sistema de inventarios, plataforma e-commerce.</li>
+      <li>Evaluar el nivel de cumplimiento actual (estimado: 32%) frente a los 93 controles del Anexo A.</li>
+      <li>Definir el alcance del SGSI: sistemas, procesos y áreas incluidas.</li>
+    </ul>
+  </div>
+
+  <div class="box box-blue">
+    <div class="box-title">🏗️ Fase 2 — Implementación de Controles (Q4 2026) — 3 meses</div>
+    <ul>
+      <li><strong>Política de Seguridad de la Información:</strong> Documento formal aprobado por la dirección.</li>
+      <li><strong>Gestión de Activos:</strong> Inventario completo de hardware, software y datos.</li>
+      <li><strong>Control de Accesos:</strong> MFA, RBAC (Control de Acceso Basado en Roles), revisión trimestral de permisos.</li>
+      <li><strong>Criptografía:</strong> Cifrado de datos sensibles en reposo y en tránsito.</li>
+      <li><strong>Seguridad Física:</strong> Control de acceso a sala de servidores, política de escritorio limpio.</li>
+      <li><strong>Gestión de Incidentes:</strong> Procedimientos documentados, CSIRT formado.</li>
+    </ul>
+  </div>
+
+  <div class="box box-yellow">
+    <div class="box-title">🔍 Fase 3 — Auditoría Interna (Q1 2027) — 2 meses</div>
+    <ul>
+      <li>Realizar auditoría interna para verificar la efectividad de los controles implementados.</li>
+      <li>Revisión por la dirección: presentar resultados al gerente general y gerente IT.</li>
+      <li>Implementar acciones correctivas para las no conformidades encontradas.</li>
+    </ul>
+  </div>
+
+  <div class="box box-purple">
+    <div class="box-title">🏆 Fase 4 — Certificación (Q2 2027) — 2 meses</div>
+    <ul>
+      <li>Contratar organismo certificador acreditado (ej: Bureau Veritas, SGS, TÜV).</li>
+      <li>Auditoría de certificación en dos etapas: revisión documental + auditoría in situ.</li>
+      <li>Obtención del certificado ISO 27001 — válido por 3 años con auditorías anuales de seguimiento.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCION 6: SIMULACION DE ATAQUES                         -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div>
+      <div class="section-title">Simulación de Ataques — Ejercicios Prácticos</div>
+      <div class="section-sub">Módulo 4 — Reconocimiento de phishing y otros ataques</div>
+    </div>
+  </div>
+
+  <h3>Ejercicio 1: Simulación de Phishing</h3>
+  <div class="box box-red">
+    <div class="box-title">📧 Campaña de Phishing Simulado</div>
+    <p><strong>Objetivo:</strong> Medir la tasa de clics en correos maliciosos y entrenar a los empleados para identificarlos.</p>
+    <p><strong>Herramienta:</strong> GoPhish (gratuita y open source) o KnowBe4.</p>
+    <p><strong>Procedimiento:</strong></p>
+    <ol>
+      <li>El equipo IT envía correos de phishing simulados a todos los empleados sin previo aviso.</li>
+      <li>Los correos imitan proveedores reales de TailorLab SAC (ej: "Actualiza tu contraseña del sistema de inventarios").</li>
+      <li>Se registra quién hace clic, quién ingresa credenciales y quién reporta el correo.</li>
+      <li>Los empleados que caen reciben capacitación inmediata y personalizada.</li>
+      <li>Se repite mensualmente hasta alcanzar una tasa de clics menor al 5%.</li>
+    </ol>
+    <p><strong>Métricas de éxito:</strong> Tasa de clics inicial esperada: 30-40%. Meta a 6 meses: menos del 5%.</p>
+  </div>
+
+  <h3>Ejercicio 2: Reconocimiento de Correos Maliciosos</h3>
+  <p>Los empleados aprenden a identificar las 7 señales de alerta de un correo de phishing:</p>
+  <table>
+    <tr><th>#</th><th>Señal de Alerta</th><th>Ejemplo Real</th></tr>
+    <tr><td>1</td><td>Remitente sospechoso</td><td>soporte@tailorlab-sac.net (dominio falso)</td></tr>
+    <tr><td>2</td><td>Urgencia artificial</td><td>"Su cuenta será bloqueada en 24 horas"</td></tr>
+    <tr><td>3</td><td>Enlace diferente al texto</td><td>Texto: "www.banco.com" → URL real: "www.banco-seguro.xyz"</td></tr>
+    <tr><td>4</td><td>Solicitud de credenciales</td><td>"Ingrese su usuario y contraseña para verificar"</td></tr>
+    <tr><td>5</td><td>Archivos adjuntos inesperados</td><td>Factura.pdf.exe, Pedido.docm</td></tr>
+    <tr><td>6</td><td>Errores ortográficos</td><td>"Estimado cliente, su cuanta ha sido suspendida"</td></tr>
+    <tr><td>7</td><td>Solicitudes inusuales</td><td>"El gerente pide transferir $5,000 urgente"</td></tr>
+  </table>
+
+  <h3>Ejercicio 3: Simulacro de Respuesta a Incidente</h3>
+  <div class="box box-yellow">
+    <div class="box-title">🎯 Escenario: Ransomware en el Sistema de Inventarios</div>
+    <p>Se simula que el sistema de inventarios ha sido cifrado por ransomware. Los participantes deben:</p>
+    <ol>
+      <li><strong>Detectar</strong> el incidente (archivos con extensión .locked, mensaje de rescate).</li>
+      <li><strong>Reportar</strong> inmediatamente al Gerente IT y al CSIRT.</li>
+      <li><strong>Aislar</strong> el equipo afectado desconectándolo de la red.</li>
+      <li><strong>Evaluar</strong> el alcance: ¿qué sistemas están afectados?</li>
+      <li><strong>Recuperar</strong> desde el último backup verificado.</li>
+      <li><strong>Documentar</strong> el incidente en el registro de incidentes.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCION 7: PLAN DE RESPUESTA A INCIDENTES                -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div>
+      <div class="section-title">Plan de Respuesta a Incidentes (IRP)</div>
+      <div class="section-sub">Módulo 5 — Cómo actuar ante un ciberataque</div>
+    </div>
+  </div>
+
+  <h3>Estructura del CSIRT de TailorLab SAC</h3>
+  <table>
+    <tr><th>Rol</th><th>Responsable</th><th>Funciones</th></tr>
+    <tr><td><strong>Coordinador de Incidentes</strong></td><td>Gerente de IT</td><td>Liderar la respuesta, comunicar a la dirección, tomar decisiones críticas.</td></tr>
+    <tr><td><strong>Analista de Seguridad</strong></td><td>Técnico IT Senior</td><td>Analizar el incidente, contener la amenaza, recopilar evidencias.</td></tr>
+    <tr><td><strong>Responsable de Comunicaciones</strong></td><td>Gerente General / RRHH</td><td>Comunicar a empleados, clientes y autoridades si es necesario.</td></tr>
+    <tr><td><strong>Responsable de Recuperación</strong></td><td>Técnico IT</td><td>Restaurar sistemas desde backups, verificar integridad de datos.</td></tr>
+  </table>
+
+  <h3>Fases del Plan de Respuesta (Basado en NIST SP 800-61)</h3>
+
+  <div class="diagram">
+    <div class="diagram-title">Ciclo de Respuesta a Incidentes — TailorLab SAC</div>
+    <div class="flow">
+      <div class="flow-box blue">1. PREPARACIÓN<br><small>Políticas, CSIRT, herramientas</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box orange">2. DETECCIÓN<br><small>Identificar el incidente</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box red">3. CONTENCIÓN<br><small>Aislar sistemas afectados</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box purple">4. ERRADICACIÓN<br><small>Eliminar la amenaza</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box green">5. RECUPERACIÓN<br><small>Restaurar operaciones</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box blue">6. LECCIONES<br><small>Documentar y mejorar</small></div>
+    </div>
+  </div>
+
+  <h3>Procedimiento Detallado por Tipo de Incidente</h3>
+
+  <h4>🔴 Incidente de Phishing con Credenciales Comprometidas</h4>
+  <ol>
+    <li>El empleado reporta el correo sospechoso al Gerente IT (correo: seguridad@tailorlab.com).</li>
+    <li>IT bloquea inmediatamente la cuenta comprometida y fuerza cambio de contraseña.</li>
+    <li>Se revisan los logs de acceso de las últimas 24 horas para detectar accesos no autorizados.</li>
+    <li>Si se detectó acceso no autorizado, se activa el protocolo de brecha de datos.</li>
+    <li>Se notifica a los empleados sobre el intento de phishing para prevenir más víctimas.</li>
+  </ol>
+
+  <h4>🔴 Incidente de Malware / Ransomware</h4>
+  <ol>
+    <li><strong>Detección:</strong> Antivirus alerta, archivos cifrados, sistema lento o inaccesible.</li>
+    <li><strong>Contención inmediata:</strong> Desconectar el equipo afectado de la red (cable y WiFi).</li>
+    <li><strong>Evaluación:</strong> Determinar qué sistemas están afectados y el alcance del daño.</li>
+    <li><strong>NO pagar el rescate:</strong> No garantiza la recuperación y financia a los atacantes.</li>
+    <li><strong>Recuperación:</strong> Formatear el equipo afectado y restaurar desde el último backup verificado.</li>
+    <li><strong>Análisis forense:</strong> Identificar el vector de entrada para prevenir recurrencia.</li>
+    <li><strong>Documentación:</strong> Registrar el incidente con fecha, hora, sistemas afectados y acciones tomadas.</li>
+  </ol>
+
+  <div class="box box-green">
+    <div class="box-title">📞 Contactos de Emergencia — TailorLab SAC</div>
+    <ul>
+      <li><strong>CERT-PE (Perú):</strong> cert@ongei.gob.pe — Equipo de Respuesta a Emergencias Informáticas del Perú</li>
+      <li><strong>Policía Nacional del Perú — División de Delitos Informáticos:</strong> (01) 431-8898</li>
+      <li><strong>Proveedor de Internet:</strong> Reportar ataques DDoS o actividad maliciosa desde la red.</li>
+      <li><strong>Proveedor de Antivirus/EDR:</strong> Soporte técnico 24/7 para análisis de malware.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCION 8: PLAN DE CAPACITACION                          -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div>
+      <div class="section-title">Plan de Capacitación — 6 Módulos</div>
+      <div class="section-sub">Programa completo para los 150 empleados de TailorLab SAC</div>
+    </div>
+  </div>
+
+  <div class="modulo">
+    <div class="mod-num">1</div>
+    <div>
+      <div class="mod-title">Introducción a la Ciberseguridad</div>
+      <div class="mod-desc">Conceptos básicos: triada CIA, tipos de activos digitales, importancia de la seguridad en el sector textil. Casos reales de empresas peruanas afectadas por ciberataques.</div>
+      <div class="mod-dur">⏱ Duración: 4 horas | 👥 Todos los empleados | ✅ Estado: Completado</div>
+    </div>
+  </div>
+
+  <div class="modulo">
+    <div class="mod-num">2</div>
+    <div>
+      <div class="mod-title">Identificación de Amenazas y Vulnerabilidades</div>
+      <div class="mod-desc">Tipos de amenazas: phishing, malware, ransomware, ingeniería social. Cómo identificarlas en el entorno laboral. Análisis de los incidentes reales de TailorLab SAC.</div>
+      <div class="mod-dur">⏱ Duración: 6 horas | 👥 Todos los empleados | 🔄 Estado: En progreso (80%)</div>
+    </div>
+  </div>
+
+  <div class="modulo">
+    <div class="mod-num">3</div>
+    <div>
+      <div class="mod-title">Mejores Prácticas de Seguridad</div>
+      <div class="mod-desc">Contraseñas seguras y MFA, política BYOD, actualizaciones de software, navegación segura, uso correcto del correo corporativo, política de escritorio limpio.</div>
+      <div class="mod-dur">⏱ Duración: 6 horas | 👥 Todos los empleados | 🔄 Estado: En progreso (60%)</div>
+    </div>
+  </div>
+
+  <div class="modulo">
+    <div class="mod-num">4</div>
+    <div>
+      <div class="mod-title">Simulación de Ataques</div>
+      <div class="mod-desc">Ejercicios prácticos de reconocimiento de phishing, pruebas de ingeniería social controladas, simulacros de respuesta ante incidentes. Uso de GoPhish para campañas simuladas.</div>
+      <div class="mod-dur">⏱ Duración: 8 horas | 👥 Todos los empleados | 🔜 Estado: Pendiente (40%)</div>
+    </div>
+  </div>
+
+  <div class="modulo">
+    <div class="mod-num">5</div>
+    <div>
+      <div class="mod-title">Plan de Respuesta a Incidentes</div>
+      <div class="mod-desc">Procedimientos NIST SP 800-61: detección, contención, erradicación, recuperación. Roles del CSIRT, formularios de reporte, contactos de emergencia. Simulacro de ransomware.</div>
+      <div class="mod-dur">⏱ Duración: 6 horas | 👥 IT + Gerentes | 🔜 Estado: Pendiente (20%)</div>
+    </div>
+  </div>
+
+  <div class="modulo">
+    <div class="mod-num">6</div>
+    <div>
+      <div class="mod-title">Evaluación Final y Certificación</div>
+      <div class="mod-desc">Examen teórico (50 preguntas), evaluación práctica de reconocimiento de amenazas, certificación interna de concienciación en ciberseguridad. Válida por 1 año.</div>
+      <div class="mod-dur">⏱ Duración: 4 horas | 👥 Todos los empleados | ⏱ Estado: Programado (0%)</div>
+    </div>
+  </div>
+
+  <h3>Cronograma de Implementación</h3>
+  <table>
+    <tr><th>Módulo</th><th>Mes 1</th><th>Mes 2</th><th>Mes 3</th><th>Mes 4</th><th>Mes 5</th><th>Mes 6</th></tr>
+    <tr><td>M1: Introducción</td><td style="background:#bbf7d0;text-align:center">✅</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>M2: Amenazas</td><td></td><td style="background:#bbf7d0;text-align:center">✅</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>M3: Buenas Prácticas</td><td></td><td></td><td style="background:#fde68a;text-align:center">🔄</td><td></td><td></td><td></td></tr>
+    <tr><td>M4: Simulación</td><td></td><td></td><td></td><td style="background:#fde68a;text-align:center">🔄</td><td></td><td></td></tr>
+    <tr><td>M5: Respuesta</td><td></td><td></td><td></td><td></td><td style="background:#fed7aa;text-align:center">🔜</td><td></td></tr>
+    <tr><td>M6: Evaluación</td><td></td><td></td><td></td><td></td><td></td><td style="background:#bfdbfe;text-align:center">📝</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCION 9: PREGUNTAS GUIA                                 -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <div>
+      <div class="section-title">Preguntas Guía — Respuestas Fundamentadas</div>
+      <div class="section-sub">Caso Práctico SENATI — Cybersecurity Essentials (Cisco)</div>
+    </div>
+  </div>
+
+  <div class="box box-blue" style="margin-bottom:18px">
+    <div class="box-title">❓ Pregunta 1: ¿Cuáles son los principales sistemas informáticos que utiliza TailorLab SAC?</div>
+    <p><strong>Respuesta:</strong> TailorLab SAC opera con tres sistemas informáticos críticos:</p>
+    <ul>
+      <li><strong>Sistema de Gestión de Inventarios:</strong> Controla el stock de materias primas, productos en proceso y prendas terminadas. Fue afectado por el ransomware de noviembre 2024, siendo recuperado gracias a un backup previo.</li>
+      <li><strong>Plataforma de Comercio Electrónico:</strong> Canal de ventas online para clientes nacionales e internacionales. Estuvo inoperativa 6 horas en febrero 2025 por un incidente de malware, generando pérdidas directas e indirectas.</li>
+      <li><strong>Red Interna Corporativa:</strong> Infraestructura de conectividad sin segmentación VLAN, lo que permite que dispositivos personales no gestionados accedan a recursos críticos.</li>
+    </ul>
+  </div>
+
+  <div class="box box-red" style="margin-bottom:18px">
+    <div class="box-title">❓ Pregunta 2: ¿Qué amenazas cibernéticas son más relevantes para el sector textil?</div>
+    <p><strong>Respuesta:</strong> Para una empresa textil como TailorLab SAC, las amenazas más relevantes son:</p>
+    <ul>
+      <li><strong>Phishing (41% de incidentes en Perú):</strong> Dirigido a empleados de ventas y administración para robar credenciales de acceso a sistemas de pedidos y pagos.</li>
+      <li><strong>Ransomware:</strong> El sector manufactura/textil registró un 45% de aumento en 2024. Los atacantes saben que una empresa con pedidos urgentes pagará el rescate para recuperar sus sistemas.</li>
+      <li><strong>Espionaje industrial:</strong> Robo de diseños, patrones y datos de clientes internacionales con alto valor comercial.</li>
+      <li><strong>Ataques a la cadena de suministro:</strong> Comprometer a proveedores para acceder indirectamente a TailorLab SAC.</li>
+    </ul>
+  </div>
+
+  <div class="box box-yellow" style="margin-bottom:18px">
+    <div class="box-title">❓ Pregunta 3: ¿Qué formación se ofrece a los empleados en ciberseguridad?</div>
+    <p><strong>Respuesta:</strong> Actualmente TailorLab SAC no ofrece ninguna capacitación formal en ciberseguridad. La propuesta es implementar el programa de 6 módulos descrito en la sección anterior, con las siguientes características:</p>
+    <ul>
+      <li>Capacitación presencial y virtual para los 150 empleados.</li>
+      <li>Contenido adaptado por rol: producción, ventas, administración e IT.</li>
+      <li>Simulaciones de phishing mensuales para reforzar el aprendizaje.</li>
+      <li>Certificación interna anual de concienciación en ciberseguridad.</li>
+      <li>Recordatorios mensuales y boletín de seguridad interno.</li>
+    </ul>
+  </div>
+
+  <div class="box box-purple" style="margin-bottom:18px">
+    <div class="box-title">❓ Pregunta 4: ¿Qué políticas de seguridad se han establecido para BYOD y red corporativa?</div>
+    <p><strong>Respuesta:</strong> Actualmente no existen políticas formales. Las políticas a implementar son:</p>
+    <ul>
+      <li><strong>Política BYOD formal:</strong> Registro obligatorio de dispositivos, instalación de agente MDM, prohibición de acceso a sistemas críticos desde dispositivos no gestionados.</li>
+      <li><strong>Segmentación de red VLAN:</strong> Red corporativa (sistemas críticos) separada de red de invitados/BYOD.</li>
+      <li><strong>Control de acceso basado en roles (RBAC):</strong> Cada empleado accede solo a lo que necesita.</li>
+      <li><strong>MFA obligatorio:</strong> Para todos los accesos a sistemas críticos, especialmente remotos.</li>
+      <li><strong>Política de uso aceptable:</strong> Documento firmado por todos los empleados que define el uso correcto de los recursos tecnológicos.</li>
+    </ul>
+  </div>
+
+  <div class="box box-green">
+    <div class="box-title">❓ Pregunta 5: ¿Qué mejoras se pueden implementar en la infraestructura tecnológica?</div>
+    <p><strong>Respuesta:</strong> Las mejoras prioritarias ordenadas por impacto y urgencia:</p>
+    <ul>
+      <li><strong>Inmediato (0-3 meses):</strong> MFA en todos los sistemas, segmentación VLAN, ciclo de parches mensual, backup 3-2-1 verificado.</li>
+      <li><strong>Corto plazo (3-6 meses):</strong> Firewall de próxima generación (NGFW), solución EDR (Endpoint Detection and Response), política BYOD con MDM.</li>
+      <li><strong>Mediano plazo (6-12 meses):</strong> SIEM (Security Information and Event Management) para monitoreo continuo, CSIRT formado y operativo, inicio del proceso ISO 27001.</li>
+      <li><strong>Largo plazo (12-24 meses):</strong> Certificación ISO 27001, pruebas de penetración anuales, programa de bug bounty interno.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCION 10: DIAGRAMAS                                     -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div>
+      <div class="section-title">Diagramas y Esquemas</div>
+      <div class="section-sub">Representaciones visuales de la propuesta de solución</div>
+    </div>
+  </div>
+
+  <h3>Diagrama 1: Arquitectura de Red Propuesta para TailorLab SAC</h3>
+  <div class="diagram">
+    <div class="diagram-title">Segmentación de Red con VLAN — TailorLab SAC</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:10px">
+      <div style="background:#1e3a5f;border-radius:8px;padding:14px;text-align:center;color:#fff">
+        <div style="font-size:20px;margin-bottom:6px">🔒</div>
+        <div style="font-weight:700;font-size:10pt">VLAN 10 — CRÍTICA</div>
+        <div style="font-size:9pt;color:#93c5fd;margin-top:4px">Sistema Inventarios<br>Plataforma E-commerce<br>Servidores internos</div>
+      </div>
+      <div style="background:#15803d;border-radius:8px;padding:14px;text-align:center;color:#fff">
+        <div style="font-size:20px;margin-bottom:6px">💼</div>
+        <div style="font-weight:700;font-size:10pt">VLAN 20 — CORPORATIVA</div>
+        <div style="font-size:9pt;color:#bbf7d0;margin-top:4px">PCs corporativas<br>Impresoras<br>Teléfonos IP</div>
+      </div>
+      <div style="background:#92400e;border-radius:8px;padding:14px;text-align:center;color:#fff">
+        <div style="font-size:20px;margin-bottom:6px">📱</div>
+        <div style="font-weight:700;font-size:10pt">VLAN 30 — BYOD/INVITADOS</div>
+        <div style="font-size:9pt;color:#fde68a;margin-top:4px">Dispositivos personales<br>Visitas<br>Solo acceso a Internet</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:14px;padding:10px;background:#0f172a;border-radius:8px;color:#94a3b8;font-size:9.5pt">
+      🔥 <strong style="color:#fff">Firewall NGFW</strong> — Controla el tráfico entre VLANs y hacia Internet | 
+      🛡️ <strong style="color:#fff">IDS/IPS</strong> — Detecta y bloquea intrusiones en tiempo real
+    </div>
+  </div>
+
+  <h3>Diagrama 2: Flujo de Respuesta a Incidentes</h3>
+  <div class="diagram">
+    <div class="diagram-title">Árbol de Decisión — Respuesta a Incidente de Seguridad</div>
+    <div style="font-size:10pt;color:#334155">
+      <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:12px;margin-bottom:8px;text-align:center">
+        <strong>🚨 DETECCIÓN DEL INCIDENTE</strong><br>
+        <small>Alerta de antivirus / Reporte de empleado / Comportamiento anómalo</small>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px">
+        <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:10px;text-align:center">
+          <strong>¿Es un incidente confirmado?</strong><br>
+          <small>SÍ → Activar CSIRT</small>
+        </div>
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px;text-align:center">
+          <strong>¿Es una falsa alarma?</strong><br>
+          <small>NO → Documentar y cerrar</small>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+        <div style="background:#1e3a5f;color:#fff;border-radius:8px;padding:10px;text-align:center;font-size:9.5pt"><strong>CONTENER</strong><br><small>Aislar sistemas</small></div>
+        <div style="background:#7e22ce;color:#fff;border-radius:8px;padding:10px;text-align:center;font-size:9.5pt"><strong>ERRADICAR</strong><br><small>Eliminar amenaza</small></div>
+        <div style="background:#15803d;color:#fff;border-radius:8px;padding:10px;text-align:center;font-size:9.5pt"><strong>RECUPERAR</strong><br><small>Restaurar backup</small></div>
+        <div style="background:#1e6fd9;color:#fff;border-radius:8px;padding:10px;text-align:center;font-size:9.5pt"><strong>DOCUMENTAR</strong><br><small>Lecciones aprendidas</small></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Diagrama 3: Hoja de Ruta ISO 27001</h3>
+  <div class="diagram">
+    <div class="diagram-title">Roadmap de Certificación ISO 27001 — TailorLab SAC (2026-2027)</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+      <div style="text-align:center">
+        <div style="background:#1e3a5f;color:#fff;border-radius:8px;padding:12px;font-size:9.5pt"><strong>Q3 2026</strong><br>Gap Analysis<br>Diagnóstico inicial<br>Alcance del SGSI</div>
+        <div style="color:#1e6fd9;font-size:18pt;margin:4px">↓</div>
+        <div style="font-size:9pt;color:#64748b">32% cumplimiento</div>
+      </div>
+      <div style="text-align:center">
+        <div style="background:#1e6fd9;color:#fff;border-radius:8px;padding:12px;font-size:9.5pt"><strong>Q4 2026</strong><br>Implementación<br>Controles críticos<br>Políticas formales</div>
+        <div style="color:#1e6fd9;font-size:18pt;margin:4px">↓</div>
+        <div style="font-size:9pt;color:#64748b">~55% cumplimiento</div>
+      </div>
+      <div style="text-align:center">
+        <div style="background:#7e22ce;color:#fff;border-radius:8px;padding:12px;font-size:9.5pt"><strong>Q1 2027</strong><br>Auditoría interna<br>Acciones correctivas<br>Revisión dirección</div>
+        <div style="color:#1e6fd9;font-size:18pt;margin:4px">↓</div>
+        <div style="font-size:9pt;color:#64748b">~75% cumplimiento</div>
+      </div>
+      <div style="text-align:center">
+        <div style="background:#15803d;color:#fff;border-radius:8px;padding:12px;font-size:9.5pt"><strong>Q2 2027</strong><br>🏆 Certificación<br>Auditoría externa<br>ISO 27001 obtenida</div>
+        <div style="color:#22c55e;font-size:18pt;margin:4px">✅</div>
+        <div style="font-size:9pt;color:#15803d;font-weight:700">100% objetivo</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCION 11: CONCLUSIONES                                  -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div>
+      <div class="section-title">Conclusiones y Referencias</div>
+    </div>
+  </div>
+
+  <h3>Conclusiones</h3>
+  <ol>
+    <li>TailorLab SAC enfrenta un <strong>riesgo cibernético crítico</strong> con 7 incidentes en el último año y un costo acumulado estimado de $52,000 USD, situación que se agravará sin intervención inmediata.</li>
+    <li>El <strong>factor humano es el principal vector de ataque</strong>: el 82% de las brechas globales involucran al elemento humano, y TailorLab SAC tiene 150 empleados sin ninguna capacitación formal en ciberseguridad.</li>
+    <li>La implementación del <strong>programa de 6 módulos</strong> propuesto puede reducir los incidentes de seguridad a cero en 6 meses, con un ROI positivo desde el primer incidente prevenido.</li>
+    <li>La <strong>certificación ISO 27001</strong> no solo mejora la seguridad interna, sino que abre puertas a nuevos clientes internacionales que exigen este estándar como requisito de negocio.</li>
+    <li>La <strong>segmentación de red con VLAN</strong> y la implementación de MFA son las medidas técnicas de mayor impacto y menor costo que TailorLab SAC puede implementar de forma inmediata.</li>
+  </ol>
+
+  <h3>Referencias Bibliográficas</h3>
+  <ul>
+    <li>Cisco Systems. (2024). <em>Cybersecurity Essentials</em>. Cisco Networking Academy.</li>
+    <li>IBM Security. (2023). <em>Cost of a Data Breach Report 2023</em>. IBM Corporation.</li>
+    <li>Verizon. (2023). <em>Data Breach Investigations Report (DBIR) 2023</em>. Verizon Business.</li>
+    <li>Kaspersky Lab. (2024). <em>Panorama de Amenazas en América Latina 2024</em>. Kaspersky.</li>
+    <li>ESET. (2024). <em>ESET Security Report Latinoamérica 2024</em>. ESET.</li>
+    <li>Fortinet. (2024). <em>FortiGuard Labs Threat Intelligence Report — Perú 2023</em>. Fortinet.</li>
+    <li>ISO/IEC. (2022). <em>ISO/IEC 27001:2022 — Information Security Management Systems</em>. ISO.</li>
+    <li>NIST. (2018). <em>Framework for Improving Critical Infrastructure Cybersecurity v1.1</em>. NIST.</li>
+    <li>NIST. (2012). <em>SP 800-61 Rev. 2 — Computer Security Incident Handling Guide</em>. NIST.</li>
+    <li>Congreso de la República del Perú. (2011). <em>Ley N° 29733 — Ley de Protección de Datos Personales</em>.</li>
+    <li>CIS. (2021). <em>CIS Controls v8</em>. Center for Internet Security.</li>
+  </ul>
+
+  <div class="footer">
+    <p><strong>TailorLab SAC — Propuesta de Capacitación en Ciberseguridad</strong></p>
+    <p>Curso: Cybersecurity Essentials (Cisco) | SENATI — Tecnologías de la Información | Abril 2026</p>
+    <p style="margin-top:6px;color:#cbd5e1">Para imprimir como PDF: Ctrl+P → Guardar como PDF → Papel A4 → Sin márgenes</p>
+  </div>
+</div>
+
+</body>
+</html>
